@@ -41,7 +41,7 @@ Replace the fixed test track with a track drawn in one stroke, while keeping the
 
 ## The case study
 
-The `#/case-study` route is live. It covers the problem, the walkthrough, the four build decisions, the frame table, the constants, the accessibility story, the limits, and the next milestones. It uses five WebP stills, a ride poster, and a 21-second ride clip. The full explainer stays in the ignored `video/` folder.
+The `#/case-study` route is live at `/case-study/`. It covers the problem, the walkthrough, the four build decisions, the frame table, the constants, the accessibility story, the limits, and the next milestones. It uses five WebP stills, a ride poster, and a 21-second ride clip. The full explainer stays in the ignored `video/` folder.
 
 The route loads on demand. A direct visit does not start the 3D scene. Returning to `#/` starts it, or unpauses it if it was already running.
 

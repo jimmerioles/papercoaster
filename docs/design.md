@@ -64,7 +64,7 @@ The drawing layer covers steps 1 to 3. Sharing is a later milestone.
 
 ## The case study
 
-`#/case-study` is a separate document route inside the same build. `src/main.js` reads the hash and loads either `src/app.js` or `src/case-study.js` on demand, so a direct case study load never creates a WebGL context. The route hides the app UI, swaps the title, scrolls to the top, and moves focus to the case study main. Returning to `#/` starts the app if it is not running, or unpauses it if it is.
+`case-study/index.html` is a separate Vite page in the same build. It loads only `src/case-study-page.js`, which imports `src/case-study.js` and mounts the article, so a direct case study load never imports `src/app.js` or creates a WebGL context. The ride entry at `/` links to `case-study/`, the article links back to `../`, and the old `#/case-study` hash redirects to `/case-study/`.
 
 The case study uses five WebP stills from `shots/`, a ride poster pulled from the clip, and a 21-second MP4 cut from the ride capture. The full 3:56 explainer stays in the ignored `video/` folder. The page uses the app palette: cream paper, coral accent, teal ink, the system serif display stack, and a monospace label stack. It is responsive and print-friendly.
 
@@ -90,7 +90,7 @@ The page has one h1, numbered sections, semantic tables and lists, a skip link, 
 
 The local gate is `npm run verify` (format, lint, `node --test`, build). CI runs format, lint, unit tests, build, and `npm run test` (Playwright) on GitHub runners. Browse or a normal browser window is the preferred local browser check because headless Chromium uses software WebGL and can heat a laptop. The Playwright config stays at one worker.
 
-The unit tests cover the stroke pipeline, its rejection rules, the planar frame contract, and `Track.dispose()`. The smoke test covers the intro, the draw screen, a rejected short stroke, Clear, the single stroke lock, a resize, a drawn ride, the speed HUD, the progress bar, a same-session drawn freeze, the three test-track freeze views, the end screen focus, and the full ride restart with R. It also opens the case study from the intro, checks the direct `#/case-study` load has no canvas, and returns to the ride with focus on the case study link. It fails on any page error or console error in every test.
+The unit tests cover the stroke pipeline, its rejection rules, the planar frame contract, and `Track.dispose()`. The smoke test covers the intro, the draw screen, a rejected short stroke, Clear, the single stroke lock, a resize, a drawn ride, the speed HUD, the progress bar, a same-session drawn freeze, the three test-track freeze views, the end screen focus, and the full ride restart with R. It also opens the case study from the intro, checks the direct `/case-study/` load has no canvas or ride UI, checks the old `#/case-study` hash redirects to the real page, and returns to the ride through the back link. It fails on any page error or console error in every test.
 
 The visual composition is still checked by eye with the `?t` freezes and with drawn loop freezes. Background tabs throttle animation, so the ride feel must be checked in a foreground tab. The test-track freezes stay available through `?t=` after reload.
 

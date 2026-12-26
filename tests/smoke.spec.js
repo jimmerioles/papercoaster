@@ -144,29 +144,42 @@ test('opens the case study from the intro and returns to the ride', async ({ pag
 
   await page.locator('[data-case-study-link]').first().click();
 
+  await expect(page).toHaveURL(/\/case-study\/$/);
   await expect(page.locator('#case-study')).toBeVisible();
   await expect(page.locator('#case-study h1')).toContainText('Draw the line');
   await expect(page.locator('#case-study h1')).toContainText('Feel the drop');
-  await expect(page.locator('#ui')).toBeHidden();
-  await expect(page.locator('#start-screen')).toBeHidden();
+  await expect(page.locator('#ui')).toHaveCount(0);
+  await expect(page.locator('#app')).toHaveCount(0);
   await expect(page).toHaveTitle('Papercoaster case study · Draw the line. Feel the drop.');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://jimmerioles.com/papercoaster/case-study/',
+  );
 
   await page.getByRole('button', { name: 'Read the build notes' }).click();
   await expect(page.locator('#how-title')).toBeFocused();
 
   await page.locator('#case-study .cs-topbar .cs-back').click();
 
-  await expect(page.locator('#case-study')).toBeHidden();
+  await expect(page).toHaveURL('http://localhost:5173/');
   await expect(page.locator('#start-screen')).toBeVisible();
-  await expect(page.locator('[data-case-study-link]').first()).toBeFocused();
+  await expect(page.locator('#case-study')).toHaveCount(0);
+  await expect(page.locator('[data-case-study-link]').first()).toBeVisible();
 });
 
 test('opens the case study directly without starting the 3D scene', async ({ page }) => {
-  await page.goto('/#/case-study');
+  await page.goto('/case-study/');
 
   await expect(page.locator('#case-study h1')).toContainText('Draw the line');
   await expect(page.locator('#app canvas')).toHaveCount(0);
-  await expect(page.locator('#ui')).toBeHidden();
+  await expect(page.locator('#ui')).toHaveCount(0);
+});
+
+test('redirects the old case study hash URL to the real page', async ({ page }) => {
+  await page.goto('/#/case-study');
+
+  await expect(page).toHaveURL(/\/case-study\/$/);
+  await expect(page.locator('#case-study h1')).toContainText('Feel the drop');
 });
 
 test('freezes a drawn track in the same session', async ({ page }) => {

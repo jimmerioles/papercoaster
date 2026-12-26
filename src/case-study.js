@@ -296,13 +296,13 @@ const TEMPLATE = `<div class="case-study">
   <a class="cs-skip" href="#case-study-main">Skip to the case study</a>
 
   <header class="cs-topbar" aria-label="Case study">
-    <a class="cs-brand" href="#/" aria-label="Papercoaster home">
+    <a class="cs-brand" href="../" aria-label="Papercoaster home">
       <span class="cs-brand__mark">${MARK}</span>
       <span class="cs-brand__name">Papercoaster</span>
       <span class="cs-brand__divider" aria-hidden="true"></span>
       <span class="cs-brand__section">Case study</span>
     </a>
-    <a class="cs-back" href="#/">
+    <a class="cs-back" href="../">
       ${ICONS.arrowLeft}
       <span>Back to the ride</span>
     </a>
@@ -329,7 +329,7 @@ const TEMPLATE = `<div class="case-study">
 
           <div class="cs-hero__bottom">
             <div class="cs-actions">
-              <a class="cs-button cs-button--primary" href="#/">
+              <a class="cs-button cs-button--primary" href="../">
                 <span>Open the ride</span>
                 ${ICONS.arrowUpRight}
               </a>
@@ -758,7 +758,7 @@ v = Math.sqrt(Math.max(vMin * vMin, v0 * v0 + 2 * 9.8 * (h0 - h)));</code></pre>
         </p>
       </div>
       <div class="cs-footer__links">
-        <a class="cs-back" href="#/">
+        <a class="cs-back" href="../">
           ${ICONS.arrowLeft}
           <span>Back to the ride</span>
         </a>

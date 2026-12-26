@@ -4,9 +4,9 @@ https://github.com/user-attachments/assets/aa538ce5-5967-4c88-8f70-0f924ac8636f
 
 [![Tests](https://github.com/jimmerioles/papercoaster/actions/workflows/ci.yml/badge.svg)](https://github.com/jimmerioles/papercoaster/actions/workflows/ci.yml) [![Deploy](https://github.com/jimmerioles/papercoaster/actions/workflows/deploy.yml/badge.svg)](https://github.com/jimmerioles/papercoaster/actions/workflows/deploy.yml)
 
-**Live demo:** https://jimmerioles.github.io/papercoaster/
+**Live demo:** https://jimmerioles.com/papercoaster/
 
-**Case study:** https://jimmerioles.github.io/papercoaster/#/case-study
+**Case study:** https://jimmerioles.com/papercoaster/case-study/
 
 </div>
 
@@ -62,7 +62,7 @@ The math and the reasons behind it are in [docs/design.md](docs/design.md).
 ## Good to know
 
 - A reload does not reconstruct a drawn stroke. Sharing is the next milestone.
-- The case study at `#/case-study` is a separate route. It does not start the 3D scene until you return to the ride.
+- The case study lives at `/case-study/` as its own page. It does not load the 3D scene until you return to the ride. Old `#/case-study` links redirect there.
 - Background tabs throttle the ride.
 - A side-view line has no banked turns. Depth input is the next step.
 

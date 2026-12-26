@@ -9,6 +9,7 @@
       name="description"
       content="Papercoaster: draw a line, ride it. Turn one stroke into a paper rollercoaster."
     />
+    <link rel="canonical" href="https://jimmerioles.com/papercoaster/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Papercoaster" />
     <meta property="og:title" content="Papercoaster" />
@@ -16,8 +17,8 @@
       property="og:description"
       content="Draw a line. Ride it. Turn one stroke into a paper rollercoaster."
     />
-    <meta property="og:url" content="https://jimmerioles.github.io/papercoaster/" />
-    <meta property="og:image" content="https://jimmerioles.github.io/papercoaster/og.jpg" />
+    <meta property="og:url" content="https://jimmerioles.com/papercoaster/" />
+    <meta property="og:image" content="https://jimmerioles.com/papercoaster/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -26,9 +27,11 @@
       content="The first drop of a paper rollercoaster, with a river and forest below."
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@jimmerioles" />
+    <meta name="twitter:creator" content="@jimmerioles" />
     <meta name="twitter:title" content="Papercoaster" />
     <meta name="twitter:description" content="Draw a line. Ride it." />
-    <meta name="twitter:image" content="https://jimmerioles.github.io/papercoaster/og.jpg" />
+    <meta name="twitter:image" content="https://jimmerioles.com/papercoaster/og.jpg" />
     <meta name="twitter:image:alt" content="The first drop of a paper rollercoaster." />
     <link
       rel="icon"
@@ -36,21 +39,9 @@
     />
     <script>
       if (window.location.hash.replace(/\/+$/, '') === '#/case-study') {
-        document.documentElement.classList.add('case-study-route');
+        window.location.replace('case-study/');
       }
     </script>
-    <style>
-      html.case-study-route,
-      html.case-study-route body {
-        overflow: auto;
-        background: #fff7eb;
-      }
-
-      html.case-study-route #ui,
-      html.case-study-route #app {
-        display: none;
-      }
-    </style>
     <title>Papercoaster</title>
   </head>
   <body>
@@ -69,7 +60,7 @@
             Draw a line
           </button>
           <p class="note">One stroke becomes the track. No two lines the same.</p>
-          <a class="case-study-link" href="#/case-study" data-case-study-link>
+          <a class="case-study-link" href="case-study/" data-case-study-link>
             Read the case study
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
@@ -132,7 +123,7 @@
             <button id="redraw-button" class="secondary-button" type="button">Redraw</button>
             <button id="again-button" class="primary-button" type="button">Ride again</button>
           </div>
-          <a class="case-study-link case-study-link--end" href="#/case-study" data-case-study-link>
+          <a class="case-study-link case-study-link--end" href="case-study/" data-case-study-link>
             Read the case study
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
@@ -151,8 +142,6 @@
         <span id="mute-icon">Sound on</span>
       </button>
     </div>
-
-    <div id="case-study" hidden></div>
 
     <script type="module" src="/src/main.js"></script>
   </body>

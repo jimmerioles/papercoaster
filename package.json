@@ -6,7 +6,7 @@
   "description": "Draw a line. Ride it. Turn one stroke into a paper rollercoaster.",
   "license": "MIT",
   "author": "Jim Merioles",
-  "homepage": "https://jimmerioles.github.io/papercoaster/",
+  "homepage": "https://jimmerioles.com/papercoaster/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jimmerioles/papercoaster.git"

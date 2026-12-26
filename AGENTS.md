@@ -12,7 +12,7 @@ Read `README.md` for the product and commands. Read `docs/design.md` before chan
 2. `npm run verify`
 3. `npm run dev`
 4. Draw a line, ride it, then check the four `?t` views below for the test track
-5. Open http://localhost:5173/#/case-study and check the page at desktop and phone widths
+5. Open http://localhost:5173/case-study/ and check the page at desktop and phone widths
 6. Read `docs/next.md` for the remaining milestones
 
 Done when `verify` passes, CI's browser test passes, the four views look right, and the case study holds up at both widths. Use browse or your own browser for local visual checks. Do not run the full Playwright suite on a laptop unless you need to.
@@ -79,7 +79,7 @@ Track frames use parallel transport for tracks with depth, because Frenet twists
 - Plain JavaScript, ES modules, two-space indentation, no framework.
 - Generate textures and geometry in code. The app ships with no external assets. The case study images and the ride clip are the only bundled media.
 - Keep it a single-page Vite app with no backend and no login.
-- Keep the case study on the `#/case-study` hash route. A direct load must not start the 3D scene; the app loads only when the visitor returns to the ride.
+- Keep the case study at `/case-study/` as its own Vite HTML entry. A direct load must not import `src/app.js` or start the 3D scene; the ride app loads only when the visitor returns to `/`.
 - Use `?t=` freezes for visual checks. They hide the UI.
 - A drawn track is planar. Keep its frame in-plane with zero bank until a depth input lands.
 - Update the Playwright smoke test and the unit tests when a user-visible flow or the stroke rules change.
@@ -90,7 +90,7 @@ Track frames use parallel transport for tracks with depth, because Frenet twists
 
 - Push to `main` runs CI and deploys `dist/` to GitHub Pages.
 - The production base is `/papercoaster/` in `vite.config.js`.
-- The deploy workflow is `.github/workflows/deploy.yml`. The live URL is https://jimmerioles.github.io/papercoaster/.
+- The deploy workflow is `.github/workflows/deploy.yml`. The live URL is https://jimmerioles.com/papercoaster/.
 - Dependabot checks npm and GitHub Actions weekly.
 
 ## Next milestone
